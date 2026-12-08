@@ -1,0 +1,9 @@
+{
+  "seed": 20261208,
+  "ddp_true_att_repeat_rate_pp": -1.523,
+  "quality_gate_true_ate_repeat_rate_pp": -1.568,
+  "quality_gate_true_revenue_lift_pct": 1.5,
+  "quality_gate_true_tat_lift_hrs": 0.4,
+  "srm_bug_records_dropped": 605,
+  "note": "Ground truth is known only because the data is simulated. Used to validate estimators, never to tune them."
+}

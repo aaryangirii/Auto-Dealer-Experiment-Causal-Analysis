@@ -1,0 +1,934 @@
+{
+  "data_quality": {
+    "job_cards": {
+      "rows_raw": 485931,
+      "exact_duplicates_removed": 1936,
+      "part_codes": {
+        "codes_needing_whitespace_or_case_fix": 10555,
+        "new_supplier_codes": 84229,
+        "mapped_via_table": 79087,
+        "mapped_via_regex_fallback": 5142,
+        "unmapped_after_cleaning": 0
+      },
+      "odometer": {
+        "backwards_steps_before": 4611,
+        "readings_flagged_and_imputed": 5750,
+        "backwards_steps_after": 149
+      },
+      "rows_clean": 483995
+    },
+    "claims": {
+      "rows_raw": 41461,
+      "missing_failure_code": 3884,
+      "imputed_from_part_mode": 3884,
+      "left_unspecified": 0,
+      "rows_clean": 41461
+    }
+  },
+  "failure_code_missing": {
+    "before_switch": 0.05438530890356891,
+    "after_switch": 0.14805657773689052
+  },
+  "metric_choice": [
+    {
+      "metric": "Repeat-repair rate (30d)",
+      "baseline": "16.94%",
+      "sd": "0.375",
+      "n/arm for 10% rel. change": 7384,
+      "alignment": "Direct measure of fix quality \u2014 what the initiative targets",
+      "gameability": "Hard: comebacks are recorded by the DMS"
+    },
+    {
+      "metric": "Service revenue per visit (INR)",
+      "baseline": "8,630",
+      "sd": "8,801",
+      "n/arm for 10% rel. change": 1634,
+      "alignment": "Commercial, but can rise for bad reasons (upselling)",
+      "gameability": "Easy: pricing / upsell"
+    },
+    {
+      "metric": "Warranty claim rate (per job card)",
+      "baseline": "8.70%",
+      "sd": "0.282",
+      "n/arm for 10% rel. change": 15719,
+      "alignment": "Driven by OEM rules & vehicle age; lags by months",
+      "gameability": "Medium: claim submission policy"
+    }
+  ],
+  "baseline_repeat_rate": 0.16937525134246445,
+  "power": {
+    "baseline": 0.16937525134246445,
+    "mde_rel": 0.125,
+    "mde_abs_pp": 2.1171906417808057,
+    "alpha": 0.05,
+    "power": 0.8,
+    "n_per_arm": 4674,
+    "eligible_per_week": 1239.7222222222222,
+    "weeks_enrol": 8,
+    "enrol_curve": {
+      "1": 1506.2222222222222,
+      "2": 2908.3333333333335,
+      "3": 4223.333333333333,
+      "4": 5459.0,
+      "5": 6614.222222222223,
+      "6": 7736.555555555556,
+      "7": 8841.111111111111,
+      "8": 9917.777777777777,
+      "9": 10959.0,
+      "10": 11976.777777777777,
+      "11": 12983.777777777777,
+      "12": 13962.888888888889,
+      "13": 14910.555555555555,
+      "14": 15849.222222222223,
+      "15": 16775.333333333332,
+      "16": 17682.222222222223,
+      "17": 18557.222222222223,
+      "18": 19419.777777777777,
+      "19": 20270.11111111111,
+      "20": 21054.777777777777
+    },
+    "grid": [
+      {
+        "relative MDE": "10.0%",
+        "absolute MDE": "1.69 pp",
+        "n/arm (Cohen h)": 7384,
+        "n/arm (closed form)": 7384,
+        "total n": 14768,
+        "weeks to enrol": 13
+      },
+      {
+        "relative MDE": "12.5%",
+        "absolute MDE": "2.12 pp",
+        "n/arm (Cohen h)": 4674,
+        "n/arm (closed form)": 4674,
+        "total n": 9348,
+        "weeks to enrol": 8
+      },
+      {
+        "relative MDE": "15.0%",
+        "absolute MDE": "2.54 pp",
+        "n/arm (Cohen h)": 3209,
+        "n/arm (closed form)": 3210,
+        "total n": 6418,
+        "weeks to enrol": 5
+      },
+      {
+        "relative MDE": "20.0%",
+        "absolute MDE": "3.39 pp",
+        "n/arm (Cohen h)": 1763,
+        "n/arm (closed form)": 1764,
+        "total n": 3526,
+        "weeks to enrol": 3
+      }
+    ]
+  },
+  "srm": {
+    "overall": {
+      "observed": [
+        5808,
+        5187
+      ],
+      "expected": [
+        5497.5,
+        5497.5
+      ],
+      "share_treatment": 0.47175989085948156,
+      "chi2": 35.074215552523874,
+      "p_value": 3.173755283161299e-09,
+      "srm_detected (p<0.001)": true
+    },
+    "after_exclusion": {
+      "observed": [
+        4982,
+        4914
+      ],
+      "expected": [
+        4948.0,
+        4948.0
+      ],
+      "share_treatment": 0.4965642683912692,
+      "chi2": 0.46725949878738887,
+      "p_value": 0.4942506361845589,
+      "srm_detected (p<0.001)": false
+    },
+    "excluded_records": 1099
+  },
+  "balance_max_smd": 0.044842299056420176,
+  "qg_primary": {
+    "n_control": 4982,
+    "n_treatment": 4914,
+    "control_mean": 0.15917302288237656,
+    "treatment_mean": 0.1343101343101343,
+    "diff": -0.024862888572242253,
+    "se": 0.0071088304785632255,
+    "ci_low": -0.03879765040854728,
+    "ci_high": -0.010928126735937228,
+    "p_value": 0.000471770294426388,
+    "rel_lift": -0.15620039201375902,
+    "rel_ci_low": -0.23675405015885273,
+    "rel_ci_high": -0.0756467338686653,
+    "boot_ci_low": -0.03918168900103865,
+    "boot_ci_high": -0.010500322528624458,
+    "naive_incl_srm": {
+      "n_control": 5808,
+      "n_treatment": 5187,
+      "control_mean": 0.15771349862258954,
+      "treatment_mean": 0.13437439753229227,
+      "diff": -0.02333910109029727,
+      "se": 0.006730902462309898,
+      "ci_low": -0.036532883344161125,
+      "ci_high": -0.010145318836433416,
+      "p_value": 0.0005274262157699723,
+      "rel_lift": -0.1479841693585661,
+      "rel_ci_low": -0.22562837473723868,
+      "rel_ci_high": -0.07033996397989352
+    }
+  },
+  "qg_guardrails": [
+    {
+      "guardrail": "Revenue per visit",
+      "control": 9097.72802087515,
+      "treatment": 9188.572853072854,
+      "effect": 0.9985441638753697,
+      "ci_low": -1.3878052855413894,
+      "ci_high": 3.384893613292129,
+      "unit": "% change",
+      "p_value": 0.4098747019797387,
+      "PASS": true
+    },
+    {
+      "guardrail": "Turnaround time",
+      "control": 6.364395824969892,
+      "treatment": 6.8091168091168095,
+      "effect": 0.4447209841469171,
+      "ci_low": 0.30228001077521394,
+      "ci_high": 0.5871619575186202,
+      "unit": "hours",
+      "p_value": 9.71037298132499e-10,
+      "PASS": true
+    },
+    {
+      "guardrail": "Warranty claim within 30d",
+      "control": 0.038338016860698515,
+      "treatment": 0.0347985347985348,
+      "effect": -0.3539482062163715,
+      "ci_low": -1.093603698353378,
+      "ci_high": 0.3857072859206347,
+      "unit": "pp",
+      "p_value": 0.348257707223733,
+      "PASS": true
+    },
+    {
+      "guardrail": "CSAT (responders only)",
+      "control": 3.9107081765309615,
+      "treatment": 3.9846153846153847,
+      "effect": 0.07390720808442319,
+      "ci_low": 0.03148886183964046,
+      "ci_high": 0.11632555432920592,
+      "unit": "points",
+      "p_value": 0.000640737513749622,
+      "PASS": true
+    }
+  ],
+  "qg_segments": [
+    {
+      "dimension": "age_band",
+      "segment": "0-3 yrs",
+      "n": 4571,
+      "control_rate": 0.14069917997410444,
+      "effect": -0.010264397365408795,
+      "ci_low": -0.030117211185461765,
+      "ci_high": 0.009588416454644175,
+      "p_value": 0.3108184841776113,
+      "p_BH": 0.5180308069626856
+    },
+    {
+      "dimension": "age_band",
+      "segment": "3-7 yrs",
+      "n": 4010,
+      "control_rate": 0.1756556160316675,
+      "effect": -0.04644495740924415,
+      "ci_low": -0.06865050908000772,
+      "ci_high": -0.024239405738480577,
+      "p_value": 4.201736537716383e-05,
+      "p_BH": 0.0006302604806574574
+    },
+    {
+      "dimension": "age_band",
+      "segment": "7+ yrs",
+      "n": 1315,
+      "control_rate": 0.17391304347826086,
+      "effect": -0.011468930214475481,
+      "ci_low": -0.05198345679136616,
+      "ci_high": 0.029045596362415195,
+      "p_value": 0.5787539556989088,
+      "p_BH": 0.7234424446236359
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "CNG",
+      "n": 1202,
+      "control_rate": 0.14262023217247097,
+      "effect": 0.012638532435208488,
+      "ci_low": -0.027686152262569208,
+      "ci_high": 0.052963217132986184,
+      "p_value": 0.5387297983733259,
+      "p_BH": 0.7234424446236359
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "Diesel",
+      "n": 2235,
+      "control_rate": 0.16310845431255339,
+      "effect": -0.03246935656819247,
+      "ci_low": -0.061787310575750584,
+      "ci_high": -0.0031514025606343594,
+      "p_value": 0.029974270755595795,
+      "p_BH": 0.11240351533348424
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "EV",
+      "n": 812,
+      "control_rate": 0.13333333333333333,
+      "effect": 0.00697278911564625,
+      "ci_low": -0.040474744872155174,
+      "ci_high": 0.054420323103447674,
+      "p_value": 0.7730638993368676,
+      "p_BH": 0.828282749289501
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "Petrol",
+      "n": 5647,
+      "control_rate": 0.1649928263988522,
+      "effect": -0.034527628777306224,
+      "ci_low": -0.05303507106851273,
+      "ci_high": -0.016020186486099715,
+      "p_value": 0.00025722224083467456,
+      "p_BH": 0.0019291668062600593
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "AC/Cooling",
+      "n": 1716,
+      "control_rate": 0.18979833926453143,
+      "effect": -0.0569231960801099,
+      "ci_low": -0.09172135903513534,
+      "ci_high": -0.02212503312508446,
+      "p_value": 0.0013598904847255731,
+      "p_BH": 0.0067994524236278655
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Battery/HV",
+      "n": 175,
+      "control_rate": 0.10989010989010989,
+      "effect": 0.05677655677655677,
+      "ci_low": -0.04696722405752153,
+      "ci_high": 0.16052033761063506,
+      "p_value": 0.28143683834315303,
+      "p_BH": 0.5180308069626856
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Body/Trim",
+      "n": 1164,
+      "control_rate": 0.10590277777777778,
+      "effect": -0.0021612811791383163,
+      "ci_low": -0.03742678245785996,
+      "ci_high": 0.033104220099583324,
+      "p_value": 0.9043109131103435,
+      "p_BH": 0.9043109131103435
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Brakes",
+      "n": 1499,
+      "control_rate": 0.14640522875816994,
+      "effect": -0.011527844561984663,
+      "ci_low": -0.04676828905773208,
+      "ci_high": 0.023712599933762755,
+      "p_value": 0.5211910989334847,
+      "p_BH": 0.7234424446236359
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Electrical",
+      "n": 2058,
+      "control_rate": 0.17218543046357615,
+      "effect": -0.03132628960443529,
+      "ci_low": -0.06270399308848859,
+      "ci_high": 5.141387961801053e-05,
+      "p_value": 0.05037622327028761,
+      "p_BH": 0.15112866981086284
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Engine",
+      "n": 1296,
+      "control_rate": 0.1646525679758308,
+      "effect": -0.029005880278669932,
+      "ci_low": -0.067912198021739,
+      "ci_high": 0.009900437464399142,
+      "p_value": 0.14382426109457458,
+      "p_BH": 0.35956065273643645
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Suspension",
+      "n": 1297,
+      "control_rate": 0.15184049079754602,
+      "effect": -0.023158320254910353,
+      "ci_low": -0.0609926867140888,
+      "ci_high": 0.014676046204268094,
+      "p_value": 0.23004325353532457,
+      "p_BH": 0.4929498290042669
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Transmission",
+      "n": 691,
+      "control_rate": 0.17857142857142858,
+      "effect": -0.009557344064386325,
+      "ci_low": -0.06628012974536951,
+      "ci_high": 0.04716544161659685,
+      "p_value": 0.7408792729635201,
+      "p_BH": 0.828282749289501
+    }
+  ],
+  "qg_age_interaction_p": 0.046737106355160284,
+  "variance_reduction": [
+    {
+      "metric": "Repeat-repair rate",
+      "method": "Unadjusted (t-test)",
+      "effect": -2.4862888572242254,
+      "ci_low": -3.8797650408547284,
+      "ci_high": -1.0928126735937227,
+      "se": 0.7108830478563225,
+      "variance_reduction": 0.0,
+      "unit": "pp",
+      "ci_width": 2.786952367261006,
+      "n_per_arm_needed": 4674,
+      "weeks_needed": 8,
+      "days_needed_exact": 52.78279184405109
+    },
+    {
+      "metric": "Repeat-repair rate",
+      "method": "CUPED on pre_repeat_repairs_12m",
+      "effect": -2.5338259499213063,
+      "ci_low": -3.9064841786145514,
+      "ci_high": -1.161167721228061,
+      "se": 0.7002627339317984,
+      "variance_reduction": 0.02965602371291265,
+      "unit": "pp",
+      "ci_width": 2.7453164573864903,
+      "n_per_arm_needed": 4536,
+      "weeks_needed": 8,
+      "days_needed_exact": 51.224378220927626
+    },
+    {
+      "metric": "Repeat-repair rate",
+      "method": "Regression adjustment (Lin)",
+      "effect": -2.5198325664999697,
+      "ci_low": -3.8879695604888145,
+      "ci_high": -1.151695572511124,
+      "se": 0.6980290785657375,
+      "variance_reduction": 0.035836439097458705,
+      "unit": "pp",
+      "ci_width": 2.7362739879776905,
+      "n_per_arm_needed": 4507,
+      "weeks_needed": 8,
+      "days_needed_exact": 50.896885503024876
+    },
+    {
+      "metric": "Revenue per visit",
+      "method": "Unadjusted (t-test)",
+      "effect": 90.844832197703,
+      "ci_low": -125.22576812061132,
+      "ci_high": 306.9154325160173,
+      "se": 110.22863172841717,
+      "variance_reduction": 0.0,
+      "unit": "INR",
+      "ci_width": 432.1412006366286,
+      "n_per_arm_needed": 4674,
+      "weeks_needed": 8,
+      "days_needed_exact": 52.78279184405109
+    },
+    {
+      "metric": "Revenue per visit",
+      "method": "CUPED on pre_avg_revenue_12m",
+      "effect": 58.14498509725672,
+      "ci_low": -92.62649309173699,
+      "ci_high": 208.91646328625043,
+      "se": 76.9162194402329,
+      "variance_reduction": 0.51309186953306,
+      "unit": "INR",
+      "ci_width": 301.5429563779874,
+      "n_per_arm_needed": 2276,
+      "weeks_needed": 4,
+      "days_needed_exact": 25.702531929195608
+    },
+    {
+      "metric": "Revenue per visit",
+      "method": "Regression adjustment (Lin)",
+      "effect": 59.7585437898723,
+      "ci_low": -91.12818661770851,
+      "ci_high": 210.64527419745312,
+      "se": 76.98302571815347,
+      "variance_reduction": 0.512245685292788,
+      "unit": "INR",
+      "ci_width": 301.7734608151616,
+      "n_per_arm_needed": 2280,
+      "weeks_needed": 4,
+      "days_needed_exact": 25.747703338561507
+    }
+  ],
+  "cuped_summary": {
+    "primary_vr_cuped": 0.02965602371291265,
+    "primary_vr_ra": 0.035836439097458705,
+    "weeks_original": 8,
+    "days_original": 52.78279184405109,
+    "days_with_ra": 50.896885503024876,
+    "n_arm_with_ra": 4507,
+    "revenue_vr_cuped": 0.51309186953306,
+    "rev_n_arm": 14110,
+    "rev_n_arm_cuped": 6871
+  },
+  "naive_claim": {
+    "q2": 0.21826923076923077,
+    "q3": 0.15110931827349738,
+    "diff_pp": -6.715991249573339,
+    "ci_low_pp": -7.676612261024089,
+    "ci_high_pp": -5.755370238122589,
+    "rel": -0.3076929911698798
+  },
+  "did_main": {
+    "estimate": -0.015911203798358184,
+    "cluster_se": 0.004847941034670743,
+    "ci_low": -0.02613946531372388,
+    "ci_high": -0.005682942282992487,
+    "p_value_cluster_t(G-1)": 0.004397150097157333,
+    "wcb_ci_low": -0.025900503485986007,
+    "wcb_ci_high": -0.005362862916296399,
+    "wcb_p_value": 0.0050025012506253125,
+    "n_obs": 594,
+    "clusters": 18
+  },
+  "did_lpm": {
+    "estimate": -0.015548386809790926,
+    "se": 0.004743368901187839,
+    "ci_low": -0.025556020408927127,
+    "ci_high": -0.005540753210654725,
+    "p_value": 0.004436537199596323,
+    "n": 224519
+  },
+  "did_share_of_claim": 0.23691519549506573,
+  "event_study": [
+    {
+      "quarter": "2024Q1",
+      "coef": -0.0017370925538035592,
+      "se": 0.007425679689431303,
+      "ci_low": -0.017403907238566177,
+      "ci_high": 0.01392972213095906,
+      "period": "pre"
+    },
+    {
+      "quarter": "2024Q2",
+      "coef": -0.013004561885737419,
+      "se": 0.008676009690761951,
+      "ci_low": -0.03130934228473979,
+      "ci_high": 0.005300218513264954,
+      "period": "pre"
+    },
+    {
+      "quarter": "2024Q3",
+      "coef": -0.014460626742653455,
+      "se": 0.008103734498108575,
+      "ci_low": -0.031558012025388174,
+      "ci_high": 0.002636758540081262,
+      "period": "pre"
+    },
+    {
+      "quarter": "2024Q4",
+      "coef": -0.017460092639999005,
+      "se": 0.007240874131279018,
+      "ci_low": -0.032737001679301755,
+      "ci_high": -0.0021831836006962566,
+      "period": "pre"
+    },
+    {
+      "quarter": "2025Q1",
+      "coef": -0.012038101440099768,
+      "se": 0.008683088790974762,
+      "ci_low": -0.03035781743500817,
+      "ci_high": 0.006281614554808634,
+      "period": "pre"
+    },
+    {
+      "quarter": "2025Q2",
+      "coef": -0.004209618843192528,
+      "se": 0.009401544477136165,
+      "ci_low": -0.024045143836747183,
+      "ci_high": 0.015625906150362127,
+      "period": "pre"
+    },
+    {
+      "quarter": "2025Q3",
+      "coef": -0.014019220566476392,
+      "se": 0.009045709527687067,
+      "ci_low": -0.03310399944054581,
+      "ci_high": 0.005065558307593025,
+      "period": "pre"
+    },
+    {
+      "quarter": "2025Q4",
+      "coef": -0.010049751066592678,
+      "se": 0.009230191376918674,
+      "ci_low": -0.02952375261999844,
+      "ci_high": 0.009424250486813082,
+      "period": "pre"
+    },
+    {
+      "quarter": "2026Q1",
+      "coef": -0.005533485211305739,
+      "se": 0.006045860974986199,
+      "ci_low": -0.018289136877746137,
+      "ci_high": 0.00722216645513466,
+      "period": "pre"
+    },
+    {
+      "quarter": "2026Q2",
+      "coef": 0.0,
+      "se": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "period": "reference"
+    },
+    {
+      "quarter": "2026Q3",
+      "coef": -0.024845951200453825,
+      "se": 0.00764077054684909,
+      "ci_low": -0.04096656792684602,
+      "ci_high": -0.008725334474061631,
+      "period": "post"
+    }
+  ],
+  "event_study_test": {
+    "leads_tested": 9,
+    "F": 1.280366613458928,
+    "p_value_F(k,G-1)": 0.31534372840527874
+  },
+  "pretrend": {
+    "slope_per_month": 0.00025033946935331373,
+    "ci_low": -0.00016209805707423076,
+    "ci_high": 0.0006627769957808583,
+    "p_value": 0.21752892096618157,
+    "slope_per_year": 0.0030040736322397648
+  },
+  "placebo": {
+    "estimate": 0.0035040509571777896,
+    "cluster_se": 0.003170954752353219,
+    "ci_low": -0.0031860787759416154,
+    "ci_high": 0.010194180690297195,
+    "p_value_cluster_t(G-1)": 0.2845345735485667,
+    "wcb_ci_low": -0.0029151175757720243,
+    "wcb_ci_high": 0.009369963424255875,
+    "wcb_p_value": 0.2912912912912913,
+    "n_obs": 540,
+    "clusters": 18
+  },
+  "did_secondary": [
+    {
+      "metric": "Revenue per visit (INR)",
+      "did_effect": 79.68842313554524,
+      "ci_low": -71.95691387208373,
+      "ci_high": 231.3337601431742,
+      "wcb_ci_low": -76.94608901722324,
+      "wcb_ci_high": 239.72933280778358,
+      "wcb_p": 0.27627627627627627
+    },
+    {
+      "metric": "Warranty claims per 100 job cards",
+      "did_effect": 0.2070894036325428,
+      "ci_low": -0.5243287080455316,
+      "ci_high": 0.9385075153106172,
+      "wcb_ci_low": -0.5556447267140242,
+      "wcb_ci_high": 0.8865600139642954,
+      "wcb_p": 0.5825825825825826
+    },
+    {
+      "metric": "Median repair turnaround (h)",
+      "did_effect": 0.5581278543944503,
+      "ci_low": 0.43370079018646046,
+      "ci_high": 0.6825549186024402,
+      "wcb_ci_low": 0.43390374737157983,
+      "wcb_ci_high": 0.678814700827436,
+      "wcb_p": 0.0
+    }
+  ],
+  "did_segments": [
+    {
+      "dimension": "fuel_type",
+      "segment": "CNG",
+      "n_repair_visits": 27624,
+      "noida_Q2_rate": 0.202888583218707,
+      "did_effect": -0.019921055052908837,
+      "ci_low": -0.05187809798744751,
+      "ci_high": 0.012035987881629837,
+      "p_value": 0.20590886153396104,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "Diesel",
+      "n_repair_visits": 52240,
+      "noida_Q2_rate": 0.2321927374301676,
+      "did_effect": -0.032832099009852275,
+      "ci_low": -0.053800313126202474,
+      "ci_high": -0.011863884893502076,
+      "p_value": 0.004197745170050034,
+      "p_BH": 0.046175196870550377
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "EV",
+      "n_repair_visits": 16645,
+      "noida_Q2_rate": 0.210431654676259,
+      "did_effect": -0.007776682315651133,
+      "ci_low": -0.0477239183064262,
+      "ci_high": 0.03217055367512394,
+      "p_value": 0.6864040940721271,
+      "p_BH": 0.7550445034793398
+    },
+    {
+      "dimension": "fuel_type",
+      "segment": "Petrol",
+      "n_repair_visits": 128010,
+      "noida_Q2_rate": 0.2170212765957447,
+      "did_effect": -0.00962008504558722,
+      "ci_low": -0.026947756153113345,
+      "ci_high": 0.007707586061938906,
+      "p_value": 0.2576184234674068,
+      "p_BH": 0.3542253322676844
+    },
+    {
+      "dimension": "age_band",
+      "segment": "0-3 yrs",
+      "n_repair_visits": 104706,
+      "noida_Q2_rate": 0.2008320726172466,
+      "did_effect": -0.00995856957560289,
+      "ci_low": -0.026143583368772226,
+      "ci_high": 0.006226444217566443,
+      "p_value": 0.21156886181404824,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "age_band",
+      "segment": "3-7 yrs",
+      "n_repair_visits": 93927,
+      "noida_Q2_rate": 0.22204999031195505,
+      "did_effect": -0.021572978573906318,
+      "ci_low": -0.03533771640777501,
+      "ci_high": -0.007808240740037626,
+      "p_value": 0.0041699057523909445,
+      "p_BH": 0.046175196870550377
+    },
+    {
+      "dimension": "age_band",
+      "segment": "7+ yrs",
+      "n_repair_visits": 25886,
+      "noida_Q2_rate": 0.25406203840472674,
+      "did_effect": -0.017634582948490102,
+      "ci_low": -0.04452645742865356,
+      "ci_high": 0.009257291531673355,
+      "p_value": 0.18440203300196228,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "AC/Cooling",
+      "n_repair_visits": 44702,
+      "noida_Q2_rate": 0.2417550058892815,
+      "did_effect": -0.028963817294617885,
+      "ci_low": -0.049298153147738805,
+      "ci_high": -0.008629481441496969,
+      "p_value": 0.0079662415213302,
+      "p_BH": 0.058419104489754806
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Battery/HV",
+      "n_repair_visits": 3174,
+      "noida_Q2_rate": 0.18652849740932642,
+      "did_effect": 0.003340230524816405,
+      "ci_low": -0.08020030125566394,
+      "ci_high": 0.08688076230529676,
+      "p_value": 0.9337576544396905,
+      "p_BH": 0.9527066477239796
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Body/Trim",
+      "n_repair_visits": 24444,
+      "noida_Q2_rate": 0.15622521808088818,
+      "did_effect": 0.007132559478050208,
+      "ci_low": -0.023209126352654146,
+      "ci_high": 0.03747424530875456,
+      "p_value": 0.6262706759636619,
+      "p_BH": 0.7550445034793398
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Brakes",
+      "n_repair_visits": 31488,
+      "noida_Q2_rate": 0.19716494845360824,
+      "did_effect": 0.0141884766246389,
+      "ci_low": -0.006333018170146488,
+      "ci_high": 0.034709971419424286,
+      "p_value": 0.16287215118730336,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Electrical",
+      "n_repair_visits": 46522,
+      "noida_Q2_rate": 0.24379991593106348,
+      "did_effect": -0.020631544324979087,
+      "ci_low": -0.038073491441291976,
+      "ci_high": -0.0031895972086662013,
+      "p_value": 0.023153631067968194,
+      "p_BH": 0.12734497087382507
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Engine",
+      "n_repair_visits": 30197,
+      "noida_Q2_rate": 0.21993355481727575,
+      "did_effect": -0.0266085773753775,
+      "ci_low": -0.057000332439035024,
+      "ci_high": 0.003783177688280022,
+      "p_value": 0.08220003904396472,
+      "p_BH": 0.2673729902072732
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Suspension",
+      "n_repair_visits": 27475,
+      "noida_Q2_rate": 0.19576333089846604,
+      "did_effect": -0.019799125587227708,
+      "ci_low": -0.057791955514601936,
+      "ci_high": 0.018193704340146524,
+      "p_value": 0.2868841040993073,
+      "p_BH": 0.3712617817755742
+    },
+    {
+      "dimension": "complaint_category",
+      "segment": "Transmission",
+      "n_repair_visits": 16517,
+      "noida_Q2_rate": 0.22424242424242424,
+      "did_effect": -0.03449785785113974,
+      "ci_low": -0.08251518753050234,
+      "ci_high": 0.013519471828222857,
+      "p_value": 0.14794607392370446,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "brand",
+      "segment": "Honda",
+      "n_repair_visits": 16245,
+      "noida_Q2_rate": 0.2212290502793296,
+      "did_effect": -0.010051521173446898,
+      "ci_low": -0.05713584117139767,
+      "ci_high": 0.037032798824503874,
+      "p_value": 0.658111974131711,
+      "p_BH": 0.7550445034793398
+    },
+    {
+      "dimension": "brand",
+      "segment": "Hyundai",
+      "n_repair_visits": 41466,
+      "noida_Q2_rate": 0.22657281126264847,
+      "did_effect": -0.022791686193757883,
+      "ci_low": -0.052393430537948385,
+      "ci_high": 0.006810058150432615,
+      "p_value": 0.12267675924083704,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "brand",
+      "segment": "Kia",
+      "n_repair_visits": 19888,
+      "noida_Q2_rate": 0.20947176684881602,
+      "did_effect": -0.0007459377193553048,
+      "ci_low": -0.02689321356555366,
+      "ci_high": 0.025401338126843052,
+      "p_value": 0.9527066477239796,
+      "p_BH": 0.9527066477239796
+    },
+    {
+      "dimension": "brand",
+      "segment": "Mahindra",
+      "n_repair_visits": 26153,
+      "noida_Q2_rate": 0.21651630811936157,
+      "did_effect": -0.023304645683461772,
+      "ci_low": -0.050194505369469705,
+      "ci_high": 0.0035852140025461575,
+      "p_value": 0.08507322415685965,
+      "p_BH": 0.2673729902072732
+    },
+    {
+      "dimension": "brand",
+      "segment": "Maruti Suzuki",
+      "n_repair_visits": 68484,
+      "noida_Q2_rate": 0.2146194009343226,
+      "did_effect": -0.011510158889946479,
+      "ci_low": -0.024784481110805504,
+      "ci_high": 0.0017641633309125465,
+      "p_value": 0.08493187131754484,
+      "p_BH": 0.2673729902072732
+    },
+    {
+      "dimension": "brand",
+      "segment": "Tata",
+      "n_repair_visits": 33990,
+      "noida_Q2_rate": 0.21941747572815534,
+      "did_effect": -0.015351648205961346,
+      "ci_low": -0.040197473980102594,
+      "ci_high": 0.0094941775681799,
+      "p_value": 0.2097466199953096,
+      "p_BH": 0.3103009973272708
+    },
+    {
+      "dimension": "brand",
+      "segment": "Toyota",
+      "n_repair_visits": 18293,
+      "noida_Q2_rate": 0.21973929236499068,
+      "did_effect": -0.023576594099546187,
+      "ci_low": -0.05657193951302597,
+      "ci_high": 0.009418751313933594,
+      "p_value": 0.15002687235919793,
+      "p_BH": 0.3103009973272708
+    }
+  ],
+  "validation": [
+    {
+      "quantity": "DDP effect on repeat rate (pp)",
+      "truth": -1.523,
+      "our_estimate": -1.5911203798358184,
+      "ci_low": -2.613946531372388,
+      "ci_high": -0.5682942282992487,
+      "naive_estimate": -6.715991249573339,
+      "truth_inside_CI": true
+    },
+    {
+      "quantity": "Quality Gate effect on repeat rate (pp)",
+      "truth": -1.568,
+      "our_estimate": -2.4862888572242254,
+      "ci_low": -3.8797650408547284,
+      "ci_high": -1.0928126735937227,
+      "naive_estimate": -2.333910109029727,
+      "truth_inside_CI": true
+    }
+  ]
+}

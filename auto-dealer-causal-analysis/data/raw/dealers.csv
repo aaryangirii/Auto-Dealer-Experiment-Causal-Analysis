@@ -1,0 +1,19 @@
+dealer_id,dealer_name,region,size_weight,workshop_bays
+D01,Noida Sector 18,Noida,1.296,21
+D02,Noida Sector 62,Noida,0.995,17
+D03,Noida Sector 63,Noida,0.898,10
+D04,Noida Sector 135,Noida,1.141,23
+D05,Noida Sector 50,Noida,0.791,22
+D06,Noida Sector 76,Noida,0.75,15
+D07,Noida Sector 104,Noida,1.157,20
+D08,Noida Sector 16A,Noida,1.03,13
+D09,Noida Sector 142,Noida,0.954,19
+D10,Ghaziabad Indirapuram,Ghaziabad-GreaterNoida,0.945,15
+D11,Ghaziabad Vaishali,Ghaziabad-GreaterNoida,1.083,25
+D12,Ghaziabad Raj Nagar Extn,Ghaziabad-GreaterNoida,1.196,21
+D13,Ghaziabad Kaushambi,Ghaziabad-GreaterNoida,1.066,19
+D14,Ghaziabad Vasundhara,Ghaziabad-GreaterNoida,0.78,20
+D15,Greater Noida Knowledge Park,Ghaziabad-GreaterNoida,1.151,14
+D16,Greater Noida Pari Chowk,Ghaziabad-GreaterNoida,1.113,10
+D17,Greater Noida Alpha 1,Ghaziabad-GreaterNoida,0.854,14
+D18,Ghaziabad Crossings Republik,Ghaziabad-GreaterNoida,1.275,13
